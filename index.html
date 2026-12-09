@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BigKeys: a big-key keyboard for iPhone</title>
+<meta name="description" content="BigKeys is an iPhone keyboard with keys up to three times the size of Apple's, high-contrast colours and a letter you can see before it is typed. For low vision, shaky hands and large fingers. 5.99 USD once, no subscription.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:title" content="BigKeys: a big-key keyboard for iPhone">
+<meta property="og:description" content="Keys up to three times the size of Apple's, in every app. Pay once, no subscription.">
+<meta property="og:image" content="https://thedude30.github.io/bigkeys/img/compare.jpg">
+<meta name="apple-itunes-app" content="app-id=6802582321">
+<style>
+  /* Brand: the black and yellow of BigKeys' yellow-on-black theme. Body follows the reader's light/dark setting. */
+  :root {
+    --ink: #111418; --paper: #ffffff; --soft: #f3f4f6; --muted: #3d4450; --rule: #d4d8de;
+    --brand-bg: #000000; --brand: #ffe900;
+    --no: #b42318; --yes: #1a6b2f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f2f4f7; --paper: #111316; --soft: #1b1e23; --muted: #c3c9d2; --rule: #333a44; --no: #ff9c94; --yes: #8fe0a4; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 clamp(1.15rem, 1rem + 0.6vw, 1.4rem)/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .09em; }
+  a:focus-visible, .button:focus-visible { outline: 4px solid var(--brand); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--brand); color: #111; padding: .5em 1em; z-index: 9; }
+
+  nav.top { background: var(--brand-bg); color: #fff; }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .8rem; padding-bottom: .8rem; }
+  nav.top .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; color: var(--brand); text-decoration: none; font-size: 1.2em; }
+  nav.top .brand img { width: 2.2rem; height: 2.2rem; border-radius: .55rem; }
+  nav.top ul { list-style: none; display: flex; gap: 1.2rem; margin: 0; padding: 0; font-size: .85em; }
+  nav.top ul a { color: #fff; }
+  @media (max-width: 40rem) { nav.top ul { display: none; } }
+
+  .hero { background: var(--brand-bg); color: #fff; }
+  .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; padding-top: 2.5rem; }
+  .hero h1 { color: var(--brand); font-size: clamp(2.3rem, 1.6rem + 3.2vw, 3.8rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 .5em; }
+  .hero p { font-size: 1.1em; margin: 0 0 1.2em; max-width: 32rem; color: #e9eaec; }
+  .hero .shot { align-self: end; }
+  .hero .shot img { border-radius: 1.6rem 1.6rem 0 0; max-height: 32rem; width: auto; margin: 0 auto; }
+  .button { display: inline-block; background: var(--brand); color: #111418; font-weight: 700; padding: .7em 1.2em; border-radius: .6em; text-decoration: none; }
+  .hero .price { font-size: .95em; color: #c9ccd1; margin-top: .8em; }
+  .hero .cta { margin-bottom: 3rem; }
+  @media (max-width: 44rem) { .hero .wrap { grid-template-columns: 1fr; } .hero .shot img { max-height: 24rem; } }
+
+  h2 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem); line-height: 1.2; letter-spacing: -0.01em; margin: 3.5rem 0 .4em; }
+  h3 { font-size: 1.2em; margin: 0 0 .3em; }
+  .intro { max-width: 46rem; color: var(--muted); margin: 0 0 1.5rem; }
+
+  .compare { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 2rem; align-items: start; }
+  .compare figure { margin: 0; }
+  .compare figure img { border-radius: 1.2rem; border: 1px solid var(--rule); }
+  @media (max-width: 48rem) { .compare { grid-template-columns: 1fr; } .compare figure { max-width: 20rem; margin: 0 auto; } }
+  figcaption { font-size: .85em; color: var(--muted); margin-top: .5em; }
+
+  .table { overflow-x: auto; border: 2px solid var(--rule); border-radius: .8em; }
+  table { border-collapse: collapse; width: 100%; font-size: .9em; }
+  th, td { text-align: left; padding: .7em .9em; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  thead th { background: var(--soft); }
+  tbody th { font-weight: 600; }
+  tr:last-child td, tr:last-child th { border-bottom: 0; }
+  td.bk { font-weight: 700; }
+
+  .settings { display: grid; gap: 1.2rem; }
+  .setting { border: 2px solid var(--rule); border-radius: .9em; padding: 1.2em 1.3em; display: grid; grid-template-columns: 1fr minmax(0, 15rem); gap: 1.5rem; align-items: start; }
+  .setting.wide { grid-template-columns: 1fr; }
+  .setting p { margin: 0 0 .6em; }
+  .setting img { border-radius: .9rem; border: 1px solid var(--rule); }
+  .setting .options { display: flex; flex-wrap: wrap; gap: .4em; margin: .2em 0 .8em; padding: 0; list-style: none; }
+  .setting .options li { font-size: .85em; font-weight: 600; background: var(--soft); border: 1px solid var(--rule); border-radius: 999px; padding: .2em .75em; }
+  .where { font-size: .85em; font-weight: 600; background: var(--soft); padding: .4em .6em; border-radius: .4em; display: inline-block; margin-bottom: .6em; }
+  @media (max-width: 44rem) { .setting { grid-template-columns: 1fr; } .setting img { max-width: 15rem; } }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: .9rem; max-width: 46rem; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; align-items: start; }
+  ol.steps li::before { content: counter(s); background: var(--brand); color: #111; font-weight: 800; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; }
+
+  .dark { background: var(--brand-bg); color: #fff; margin-top: 4rem; }
+  .dark .wrap { padding-top: 3rem; padding-bottom: 3rem; }
+  .dark h2 { color: var(--brand); margin-top: 0; }
+  .dark p { color: #e9eaec; max-width: 46rem; }
+
+  dl.faq dt { font-weight: 700; margin-top: 1.4em; }
+  dl.faq dd { margin: .3em 0 0; max-width: 46rem; }
+
+  footer { padding-top: 2rem; padding-bottom: 3rem; color: var(--muted); font-size: .9em; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" width="180" height="180" alt="">BigKeys</a>
+    <ul>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#customise">Make it yours</a></li>
+      <li><a href="#setup">Set up</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Big keys, in every app on your iPhone</h1>
+      <p>BigKeys is a keyboard for people with low vision, shaky hands or large fingers. It replaces the iPhone keyboard in Messages, Mail, WhatsApp and anywhere else you type, with keys up to three times the size of Apple's.</p>
+      <div class="cta">
+        <a class="button" href="https://apps.apple.com/app/id6802582321">Get BigKeys on the App Store</a>
+        <p class="price">5.99 USD, paid once. No subscription, no ads.</p>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="img/1-messages.jpg" width="600" height="1298" alt="An iPhone typing a message with BigKeys: five large keys to each row, much larger than Apple's keyboard.">
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">Apple's keyboard and BigKeys, side by side</h2>
+    <p class="intro">Both keyboards on the same iPhone, at the same scale. BigKeys splits each row of letters into two rows, so every key is about twice as wide, and the letters grow with the keys.</p>
+
+    <div class="compare">
+      <figure>
+        <img src="img/compare.jpg" width="600" height="1303" loading="lazy" alt="Apple's keyboard above, with ten small keys per row, and BigKeys below, with five large keys per row and much larger letters. Same phone, same scale.">
+        <figcaption>Same phone, same scale. Nothing is enlarged for the picture.</figcaption>
+      </figure>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Apple's keyboard</th><th scope="col">BigKeys</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Key size</th><td>One size</td><td class="bk">Four sizes, up to about 3× Apple's</td></tr>
+            <tr><th scope="row">Keys per row</th><td>Up to 10</td><td class="bk">5 (split rows) or the usual rows (classic)</td></tr>
+            <tr><th scope="row">Colours</th><td>Light or dark</td><td class="bk">Five, including yellow on black</td></tr>
+            <tr><th scope="row">Letters</th><td>Standard, or bold with the Bold Text setting</td><td class="bk">Standard, rounded or hyperlegible; normal or heavy</td></tr>
+            <tr><th scope="row">Seeing the key under your finger</th><td>A small pop-up above the key</td><td class="bk">The letter shown very large, before it is typed</td></tr>
+            <tr><th scope="row">Speaks the keys</th><td>With VoiceOver, or after typing with the Typing Feedback setting</td><td class="bk">Each key while your finger is on it, and each finished word, if you want</td></tr>
+            <tr><th scope="row">Privacy</th><td>Apple's own</td><td class="bk">Never asks for Full Access; nothing you type leaves your iPhone</td></tr>
+            <tr><th scope="row">Price</th><td>Built in</td><td class="bk">5.99 USD once</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Tried the iPhone's own settings first? <a href="bigger-keyboard.html">Here is what Display Zoom, Bold Text and the others really do to the keyboard</a>.</p>
+  </section>
+
+  <section id="customise" aria-labelledby="customise-title">
+    <h2 id="customise-title">Make it yours</h2>
+    <p class="intro">Everything is set in the BigKeys app, under <strong>Settings</strong>. A preview at the bottom of the screen shows each change straight away, and <em>Try it in a real text box</em> shows the keyboard at its full size.</p>
+
+    <div class="settings">
+      <article class="setting">
+        <div>
+          <h3>Key size</h3>
+          <span class="where">BigKeys → Settings → Key size</span>
+          <ul class="options"><li>Medium</li><li>Large</li><li>Larger</li><li>Largest</li></ul>
+          <p>Start in the middle and go up until typing feels easy. Largest is about three times the size of Apple's keys.</p>
+          <h3>Layout</h3>
+          <span class="where">BigKeys → Settings → Layout</span>
+          <ul class="options"><li>Split rows</li><li>Classic</li></ul>
+          <p><strong>Split rows</strong> puts each row of letters on two rows, so every key is about twice as wide. The letters stay in the same order. <strong>Classic</strong> keeps the usual three rows, with bigger letters.</p>
+        </div>
+        <img src="img/settings.jpg" width="600" height="1303" loading="lazy" alt="The BigKeys Settings screen: Key size with Medium, Large, Larger and Largest; Layout with Split rows and Classic; and a live preview of a yellow keyboard at the bottom.">
+      </article>
+
+      <article class="setting wide">
+        <figure style="margin:0">
+          <img src="img/layouts.jpg" width="1100" height="823" loading="lazy" alt="Two BigKeys layouts side by side: split rows with five large keys to a row, and classic with the usual three rows.">
+          <figcaption>Split rows (left) and classic (right). Switch any time.</figcaption>
+        </figure>
+      </article>
+
+      <article class="setting wide">
+        <div>
+          <h3>Colours</h3>
+          <span class="where">BigKeys → Settings → Colours</span>
+          <ul class="options"><li>Match iPhone</li><li>Black on white</li><li>White on black</li><li>Yellow on black</li><li>Black on yellow</li></ul>
+          <p>If bright screens are painful, the dark themes are the point, not a decoration. Yellow on black is the classic high-contrast choice for low vision.</p>
+        </div>
+        <img src="img/themes.jpg" width="1272" height="345" loading="lazy" alt="The same BigKeys keyboard in five colour themes: match iPhone, black on white, white on black, yellow on black, and black on yellow.">
+      </article>
+
+      <article class="setting">
+        <div>
+          <h3>Letters</h3>
+          <span class="where">BigKeys → Settings → Letters</span>
+          <ul class="options"><li>Standard</li><li>Rounded</li><li>Hyperlegible</li></ul>
+          <ul class="options"><li>Normal</li><li>Heavy</li></ul>
+          <p><strong>Hyperlegible</strong> is made for low vision: letters that are easy to tell apart, such as I, l and 1. <strong>Heavy</strong> makes every letter thicker.</p>
+          <h3>Show the enlarged key</h3>
+          <span class="where">BigKeys → Settings → Layout → Show the enlarged key</span>
+          <p>Nothing is typed when you touch a key. Hold your finger down and the letter appears above it, very large. If it is the wrong one, slide to the right one and let go. Only then is it typed.</p>
+        </div>
+        <img src="img/3-magnifier.jpg" width="600" height="1298" loading="lazy" alt="BigKeys showing a very large letter t above the key under the finger, before it is typed.">
+      </article>
+
+      <article class="setting">
+        <div>
+          <h3>Thin strip above the keys</h3>
+          <span class="where">BigKeys → Settings → Layout → Thin strip above the keys</span>
+          <p>Makes the keyboard shorter without making the keys smaller, so you see more of the message you are writing. The strip then shows only what you have typed, without word suggestions.</p>
+          <h3>Speaking</h3>
+          <span class="where">BigKeys → Settings → Speaking</span>
+          <ul class="options"><li>Off</li><li>Each key as I touch it</li><li>Each key, and each finished word</li></ul>
+          <p>Hear each key while your finger is on it, before it is typed, so you can slide to another key if it is not the one you wanted. VoiceOver users hear their own voice instead.</p>
+        </div>
+        <img src="img/thin-strip.jpg" width="600" height="1303" loading="lazy" alt="BigKeys with the thin strip turned on: a narrow line showing the word hello above full-size keys.">
+      </article>
+
+      <article class="setting">
+        <div>
+          <h3>Word suggestions and typing help</h3>
+          <span class="where">BigKeys → Settings → Word suggestions / Typing help</span>
+          <ul class="options"><li>Suggest words</li><li>Adjust to how I tap</li><li>Learn my words</li></ul>
+          <p>Suggestions appear in large type as you type. BigKeys can learn the words you use most and how you tap, all on your iPhone. <em>Forget the words I have typed</em> clears what it learned.</p>
+          <h3>Big emoji and ten languages</h3>
+          <p>The smiley key opens the iPhone's own emoji as big as the keys, with the ones you sent last first. BigKeys types in English, Hebrew, Spanish, French, German, Italian, Portuguese, Dutch, Russian and Arabic, and switches between them from the keyboard.</p>
+        </div>
+        <img src="img/emoji.jpg" width="600" height="1303" loading="lazy" alt="BigKeys showing large emoji in the keyboard.">
+      </article>
+    </div>
+  </section>
+
+  <section id="setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Set up in about a minute</h2>
+    <p class="intro">The app walks you through it one step at a time, in large print, and tells you when it is working.</p>
+    <ol class="steps">
+      <li><div>Get <a href="https://apps.apple.com/app/id6802582321">BigKeys from the App Store</a> and open it.</div></li>
+      <li><div>Tap <strong>Open Settings</strong>. On the BigKeys page, tap <strong>Keyboards</strong>, then <strong>Keyboards</strong> again, then <strong>Add New Keyboard</strong>, and choose <strong>BigKeys</strong>.</div></li>
+      <li><div>Back in the app, tap the text box, then press and hold the <strong>globe key</strong> and choose <strong>BigKeys</strong>. The keys get much bigger.</div></li>
+      <li><div>Choose your layout, then <strong>Change size and colours</strong> to make it yours.</div></li>
+    </ol>
+  </section>
+</main>
+
+<section class="dark" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <h2 id="privacy-title">Nothing you type leaves your iPhone</h2>
+    <p>BigKeys never asks for “Allow Full Access”. You can check: <strong>Settings → General → Keyboard → Keyboards → BigKeys</strong>. There is no such switch. Without it, iOS does not let a keyboard reach the network at all, so nothing you type can go anywhere.</p>
+    <p><a class="button" href="https://apps.apple.com/app/id6802582321">Get BigKeys, 5.99 USD once</a></p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <dl class="faq">
+      <dt>Why does Apple's keyboard appear in password fields?</dt>
+      <dd>iOS never lets any third-party keyboard into a password field, so Apple's own keyboard appears there. This is true of every keyboard app and cannot be changed.</dd>
+      <dt>Is there a subscription?</dt>
+      <dd>No. One purchase of 5.99 USD, and every feature on this page is included. No ads and nothing held back for a later purchase.</dd>
+      <dt>Can I go back to Apple's keyboard?</dt>
+      <dd>Any time: press and hold the globe key and choose another keyboard. You can also remove BigKeys in Settings → General → Keyboard → Keyboards.</dd>
+      <dt>Does it work in WhatsApp, Mail and other apps?</dt>
+      <dd>Yes. Once it is turned on, BigKeys is the keyboard in every app where you type, except password fields.</dd>
+      <dt>I need help.</dt>
+      <dd>See <a href="https://thedude30.github.io/bigkeys-privacy/support.html">BigKeys support</a>.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>BigKeys is made by an independent developer. <a href="bigger-keyboard.html">How to make the iPhone keyboard bigger</a> · <a href="https://thedude30.github.io/bigkeys-privacy/">Privacy policy</a> · <a href="https://thedude30.github.io/bigkeys-privacy/support.html">Support</a></p>
+  </footer>
+</div>
+</body>
+</html>
