@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <meta property="og:title" content="BigKeys: a big-key keyboard for iPhone">
 <meta property="og:description" content="Keys up to three times the size of Apple's, in every app. Pay once, no subscription.">
-<meta property="og:image" content="https://thedude30.github.io/bigkeys/img/compare.jpg">
+<meta property="og:image" content="https://thedude30.github.io/bigkeys/img/1-messages.jpg">
 <meta name="apple-itunes-app" content="app-id=6802582321">
 <style>
   /* Brand: the black and yellow of BigKeys' yellow-on-black theme. Body follows the reader's light/dark setting. */
@@ -62,6 +62,15 @@
   .compare figure img { border-radius: 1.2rem; border: 1px solid var(--rule); }
   @media (max-width: 48rem) { .compare { grid-template-columns: 1fr; } .compare figure { max-width: 20rem; margin: 0 auto; } }
   figcaption { font-size: .85em; color: var(--muted); margin-top: .5em; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 2rem; }
+  .trio figure { margin: 0; }
+  .trio img { border-radius: 1rem; border: 1px solid var(--rule); width: 100%; height: auto; }
+  .trio figcaption strong { display: block; color: var(--ink, inherit); font-size: 1.05em; }
+  @media (max-width: 40rem) { .trio { gap: .5rem; } .trio figcaption { font-size: .75em; } }
+  .themes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+  .themes img { border-radius: .5rem; width: 100%; height: auto; border: 1px solid var(--rule); }
+  .themes figcaption { text-align: center; }
+  @media (max-width: 40rem) { .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .table { overflow-x: auto; border: 2px solid var(--rule); border-radius: .8em; }
   table { border-collapse: collapse; width: 100%; font-size: .9em; }
@@ -122,7 +131,7 @@
       </div>
     </div>
     <div class="shot">
-      <img src="img/1-messages.jpg" width="600" height="1298" alt="An iPhone typing a message with BigKeys: five large keys to each row, much larger than Apple's keyboard.">
+      <img src="img/1-messages.jpg" width="600" height="1298" alt="An iPhone typing a message with BigKeys: the usual keyboard layout, with taller keys and larger letters than Apple's keyboard.">
     </div>
   </div>
 </header>
@@ -131,19 +140,31 @@
 
   <section id="compare" aria-labelledby="compare-title">
     <h2 id="compare-title">Apple's keyboard and BigKeys, side by side</h2>
-    <p class="intro">Both keyboards on the same iPhone, at the same scale. BigKeys splits each row of letters into two rows, so every key is about twice as wide, and the letters grow with the keys.</p>
+    <p class="intro">The same iPhone, the same message, the same scale. BigKeys keeps the layout you know, with bigger keys and letters. If you want them bigger still, switch to split rows: every key becomes about twice as wide.</p>
 
-    <div class="compare">
+    <div class="trio">
       <figure>
-        <img src="img/compare.jpg" width="600" height="1303" loading="lazy" alt="Apple's keyboard above, with ten small keys per row, and BigKeys below, with five large keys per row and much larger letters. Same phone, same scale.">
-        <figcaption>Same phone, same scale. Nothing is enlarged for the picture.</figcaption>
+        <img src="img/cmp-apple.jpg" width="420" height="652" loading="lazy" alt="Apple's keyboard: ten small keys in the top row, small letters.">
+        <figcaption><strong>Apple's keyboard</strong>The one built in.</figcaption>
       </figure>
+      <figure>
+        <img src="img/cmp-classic.jpg" width="420" height="652" loading="lazy" alt="BigKeys in the classic layout: the same rows as Apple's keyboard, with taller keys and larger letters.">
+        <figcaption><strong>BigKeys, classic</strong>The layout you know, taller keys, larger letters.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/cmp-split.jpg" width="420" height="652" loading="lazy" alt="BigKeys with split rows: five large keys to a row, each about twice as wide as Apple's, with much larger letters.">
+        <figcaption><strong>BigKeys, split rows</strong>Even bigger: keys about twice as wide.</figcaption>
+      </figure>
+    </div>
+    <p class="intro" style="margin-top:-1rem">Same phone, same scale. Nothing is enlarged for the picture.</p>
+
+    <div>
       <div class="table">
         <table>
           <thead><tr><th scope="col"></th><th scope="col">Apple's keyboard</th><th scope="col">BigKeys</th></tr></thead>
           <tbody>
             <tr><th scope="row">Key size</th><td>One size</td><td class="bk">Four sizes, up to about 3× Apple's</td></tr>
-            <tr><th scope="row">Keys per row</th><td>Up to 10</td><td class="bk">5 (split rows) or the usual rows (classic)</td></tr>
+            <tr><th scope="row">Keys per row</th><td>Up to 10</td><td class="bk">The usual rows (classic), or 5 to a row for keys twice as wide (split rows)</td></tr>
             <tr><th scope="row">Colours</th><td>Light or dark</td><td class="bk">Five, including yellow on black</td></tr>
             <tr><th scope="row">Letters</th><td>Standard, or bold with the Bold Text setting</td><td class="bk">Standard, rounded or hyperlegible; normal or heavy</td></tr>
             <tr><th scope="row">Seeing the key under your finger</th><td>A small pop-up above the key</td><td class="bk">The letter shown very large, before it is typed</td></tr>
@@ -170,17 +191,10 @@
           <p>Start in the middle and go up until typing feels easy. Largest is about three times the size of Apple's keys.</p>
           <h3>Layout</h3>
           <span class="where">BigKeys → Settings → Layout</span>
-          <ul class="options"><li>Split rows</li><li>Classic</li></ul>
-          <p><strong>Split rows</strong> puts each row of letters on two rows, so every key is about twice as wide. The letters stay in the same order. <strong>Classic</strong> keeps the usual three rows, with bigger letters.</p>
+          <ul class="options"><li>Classic</li><li>Split rows</li></ul>
+          <p><strong>Classic</strong> keeps the rows you know from Apple's keyboard, with taller keys and bigger letters. <strong>Split rows</strong> puts each row of letters on two rows, so every key is about twice as wide; the letters stay in the same order.</p>
         </div>
-        <img src="img/settings.jpg" width="600" height="1303" loading="lazy" alt="The BigKeys Settings screen: Key size with Medium, Large, Larger and Largest; Layout with Split rows and Classic; and a live preview of a yellow keyboard at the bottom.">
-      </article>
-
-      <article class="setting wide">
-        <figure style="margin:0">
-          <img src="img/layouts.jpg" width="1100" height="823" loading="lazy" alt="Two BigKeys layouts side by side: split rows with five large keys to a row, and classic with the usual three rows.">
-          <figcaption>Split rows (left) and classic (right). Switch any time.</figcaption>
-        </figure>
+        <img src="img/settings.jpg" width="600" height="1303" loading="lazy" alt="The BigKeys Settings screen: Key size set to Larger, Layout set to Classic, and a live preview of a yellow keyboard in the usual layout at the bottom.">
       </article>
 
       <article class="setting wide">
@@ -190,7 +204,13 @@
           <ul class="options"><li>Match iPhone</li><li>Black on white</li><li>White on black</li><li>Yellow on black</li><li>Black on yellow</li></ul>
           <p>If bright screens are painful, the dark themes are the point, not a decoration. Yellow on black is the classic high-contrast choice for low vision.</p>
         </div>
-        <img src="img/themes.jpg" width="1272" height="345" loading="lazy" alt="The same BigKeys keyboard in five colour themes: match iPhone, black on white, white on black, yellow on black, and black on yellow.">
+        <div class="themes">
+          <figure style="margin:0"><img src="img/theme-system.jpg" width="360" height="283" loading="lazy" alt="BigKeys matching the iPhone: grey keys, black letters."><figcaption>Match iPhone</figcaption></figure>
+          <figure style="margin:0"><img src="img/theme-blackOnWhite.jpg" width="360" height="283" loading="lazy" alt="BigKeys black on white."><figcaption>Black on white</figcaption></figure>
+          <figure style="margin:0"><img src="img/theme-whiteOnBlack.jpg" width="360" height="283" loading="lazy" alt="BigKeys white on black."><figcaption>White on black</figcaption></figure>
+          <figure style="margin:0"><img src="img/theme-yellowOnBlack.jpg" width="360" height="283" loading="lazy" alt="BigKeys yellow on black."><figcaption>Yellow on black</figcaption></figure>
+          <figure style="margin:0"><img src="img/theme-blackOnYellow.jpg" width="360" height="283" loading="lazy" alt="BigKeys black on yellow."><figcaption>Black on yellow</figcaption></figure>
+        </div>
       </article>
 
       <article class="setting">
